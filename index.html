@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MedViva — Gestão Digital</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== CORES: mude aqui para trocar o visual ===== */
+:root{--bg:#f5f8fb;--cd:#fff;--tx:#0f2236;--mu:#6b7f93;--pr:#0a7fc7;--p2:#3aa6e0;--ac:#e07b00;--bd:#e3ebf2;--ok:#16895a;--wa:#c26a00;--er:#d23b3b;--pt:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0b1620;--cd:#122232;--tx:#e8f0f6;--mu:#93a6b6;--pr:#3aa6e0;--p2:#63bdf0;--bd:#23384a;--ok:#4cc790;--wa:#f0a64a;--er:#f07b7b;--pt:#07121c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0b1620;--cd:#122232;--tx:#e8f0f6;--mu:#93a6b6;--pr:#3aa6e0;--p2:#63bdf0;--bd:#23384a;--ok:#4cc790;--wa:#f0a64a;--er:#f07b7b;--pt:#07121c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:14.5px;line-height:1.45}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* layout */
+.shell{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+.side{background:var(--cd);border-right:1px solid var(--bd);padding:18px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:10px;margin:0 6px 18px}.lg{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--p2),var(--pr));color:#fff;display:grid;place-items:center}
+.brand b{font-size:19px;font-weight:800;display:block;line-height:1.1}.brand small{letter-spacing:.18em;font-size:10px;color:var(--mu);font-weight:600}
+.nv{display:flex;align-items:center;gap:12px;border:0;background:none;color:var(--tx);font:inherit;font-weight:500;padding:11px 12px;border-radius:10px;cursor:pointer;text-align:left;width:100%}
+.nv:hover{background:var(--bg)}.nv.on{background:var(--pr);color:var(--pt);font-weight:600}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 28px;background:var(--cd);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:4}
+.top h1{margin:0;font-size:16px}small,.mu{color:var(--mu)}
+.us{display:flex;align-items:center;gap:10px}.av{width:38px;height:38px;border-radius:50%;background:var(--pr);color:var(--pt);display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.av.s{width:34px;height:34px;background:color-mix(in srgb,var(--pr) 14%,transparent);color:var(--pr)}
+main{padding:26px 28px 40px;max-width:1180px}
+h2{font-size:28px;margin:0 0 4px;font-weight:800;letter-spacing:-.02em}.sub{color:var(--mu);margin:0 0 20px}
+.g{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-bottom:16px}.g2{grid-template-columns:2fr 1fr}
+.c{background:var(--cd);border:1px solid var(--bd);border-radius:16px;padding:20px;box-shadow:0 1px 3px rgba(15,34,54,.06)}.c h3{margin:0;font-size:16px}.ds{color:var(--mu);font-size:13px;margin:2px 0 14px}
+.kp{position:relative;padding-right:68px}.kp .l{font-size:11.5px;letter-spacing:.1em;font-weight:700;color:var(--mu);text-transform:uppercase}.kp b{display:block;font-size:24px;font-weight:800;margin:6px 0 4px;overflow-wrap:anywhere}
+.kp .ch{position:absolute;right:16px;top:16px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--pr) 12%,transparent);color:var(--pr)}
+/* selos de status */
+.bg{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:600;background:color-mix(in srgb,currentColor 12%,transparent)}
+.s0{color:var(--pr)}.s1{color:var(--wa)}.s2{color:var(--ok)}.s3{color:var(--er)}
+/* botões e campos */
+.btn{border:1px solid transparent;background:var(--pr);color:var(--pt);padding:10px 16px;border-radius:10px;font:inherit;font-weight:600;cursor:pointer;display:inline-flex;gap:8px;align-items:center;margin:2px 4px 2px 0}
+.btn.s{background:var(--cd);border-color:var(--bd);color:var(--tx)}.btn.r{background:var(--er);color:#fff}.btn.o{background:var(--ac);color:#fff}
+input,select,textarea{font:inherit;color:var(--tx);background:var(--cd);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;width:100%;margin:4px 0 12px}
+label{font-size:13px;color:var(--mu);font-weight:500}
+.chip{border:1px solid var(--bd);background:var(--cd);color:var(--tx);font:inherit;font-weight:600;padding:9px 14px;border-radius:10px;cursor:pointer;margin:0 6px 8px 0}.chip.on{background:var(--pr);color:var(--pt);border-color:var(--pr)}
+.passos{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}.passos span{padding:6px 12px;border-radius:99px;background:var(--bd);color:var(--mu);font-size:12.5px;font-weight:600}.passos .on{background:var(--pr);color:var(--pt)}.passos .ok{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.rosto{font-size:18px;font-weight:700;color:var(--pr);width:58px;height:58px;border-radius:50%;background:color-mix(in srgb,var(--pr) 12%,transparent);display:grid;place-items:center;flex:none}
+.card-btn{display:flex;align-items:center;gap:14px;border:1px solid var(--bd);background:var(--cd);border-radius:14px;padding:16px;margin-bottom:12px;cursor:pointer;text-align:left;font:inherit;color:var(--tx);width:100%}
+.card-btn:hover{border-color:var(--pr)}.card-btn small{display:block}
+.w{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:600px}th{font-size:12px;color:var(--mu);text-align:left;padding:10px 12px;border-bottom:1px solid var(--bd)}td{padding:12px;border-bottom:1px solid var(--bd)}td small{display:block}
+.pc{display:flex;align-items:center;gap:10px}.pc small{display:block}.ap{display:flex;gap:14px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.bar{height:9px;background:var(--bd);border-radius:9px;overflow:hidden;margin:8px 0 12px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pr),var(--p2))}
+.chk{display:flex;gap:10px;align-items:center;padding:6px 0;color:var(--tx)}.chk input{width:auto;margin:0}
+.lg2{display:flex;justify-content:space-between;padding:6px 0}.dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:8px}
+.note{border-left:4px solid var(--ac);background:color-mix(in srgb,var(--ac) 8%,transparent);padding:10px 14px;border-radius:8px;font-size:13px;color:var(--mu);margin:4px 0 16px}
+.lk{background:none;border:0;color:var(--pr);font:inherit;font-weight:600;cursor:pointer;padding:0}
+.rosto svg.i{width:34px;height:34px}
+.exs{display:flex;flex-wrap:wrap;gap:0 18px;margin-bottom:8px}
+.lo{display:grid;grid-template-columns:1.1fr 1fr;min-height:100vh}.lo .l{background:linear-gradient(160deg,#0a7fc7,#06395f);color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:space-between;gap:30px}
+.lo h1{font-size:38px;line-height:1.1;margin:0 0 14px}.lo h1 em{font-style:normal;color:#8fd3ff}.lo .r{display:flex;flex-direction:column;justify-content:center;padding:48px;max-width:560px;margin:0 auto;width:100%}
+#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:11px 18px;border-radius:10px;display:none;z-index:9}
+@media(max-width:860px){.shell{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:row;overflow-x:auto;padding:10px}.brand{display:none}.nv{width:auto;white-space:nowrap}
+.top,main{padding-left:16px;padding-right:16px}.g2{grid-template-columns:1fr}.lo{grid-template-columns:1fr}.lo .l{padding:28px}.lo h1{font-size:26px}.lo .r{padding:24px}h2{font-size:23px}}
+</style></head><body><div id="app"></div><div id="toast"></div>
+<script>
+/* =====================================================================
+   COMO ESTE ARQUIVO ESTÁ ORGANIZADO (procure pelo número)
+   1. DADOS FICTÍCIOS      -> clínica, preços, bairros, médicos, pacientes, contas, consultas, metas
+   2. ESTADO DA TELA       -> em que passo/aba o usuário está
+   3. FUNÇÕES AJUDANTES    -> dinheiro, horários, deslocamento (km, tempo e valor), lucro
+   4. GRÁFICOS             -> receita e perfil dos pacientes
+   5. AÇÕES                -> o que cada botão faz
+   6. TELAS DO PACIENTE
+   7. TELAS DO MÉDICO
+   8. TELAS DA GESTÃO      -> inclui a aba Estratégia (metas e lucro)
+   9. MENU E DESENHO       -> login e montagem da página
+   ===================================================================== */
+
+/* ===== 1. DADOS FICTÍCIOS (não são salvos ao recarregar) ===== */
+const CLINICA = {nome:'Clínica MedViva', end:'Av. Epitácio Pessoa, 1000 — Centro, João Pessoa'};
+// --- Deslocamento: valor cobrado = km x TAXA_KM (mínimo TAXA_MIN). Bairros de baixa renda pagam tarifa social.
+const TAXA_KM = 2.5, TAXA_MIN = 10, DESCONTO_SOCIAL = 0.6;   // 0.6 = 60% de desconto
+const MIN_POR_KM = 3, MIN_BASE = 5;                // tempo estimado = 5 min + 3 min por km (no app real viria do mapa)
+// --- Custos da clínica (usados na previsão de lucro; são suposições do grupo)
+const CUSTO_BASE = 6, CUSTO_KM = 1.2;              // custo real de uma visita em casa = R$ 6 + R$ 1,20 por km
+const KM_MEDIO = 7;                                // distância média usada na previsão
+const REPASSE_MEDICO = 0.5;                        // a clínica repassa 50% do valor da consulta ao profissional
+const TAXA_PAGTO = 0.03;                           // taxa do Pix/cartão (3% da receita)
+const PCT_DOMICILIO = 0.7;                         // parte das consultas que a clínica espera fazer em casa
+const FIXOS = {'Recepção':1800,'Aluguel da clínica':1000,'Nuvem e ferramentas':300,'Tráfego pago':400};   // custos fixos por mês (R$)
+const FIXOS_TOTAL = Object.values(FIXOS).reduce((t,v)=>t+v,0);
+const BASE_CONSULTAS = 34, BASE_RECEITA = 7500, BASE_VALOR_CONSULTAS = 6800, BASE_DESLOC = 340;   // consultas já feitas no mês, antes das que aparecem na agenda
+const HOJE = '26/11';
+const DIAS = ['27/11','28/11','30/11','01/12'];    // dias disponíveis para agendar
+const HORA_INICIO = 8*60, HORA_FIM = 17*60;        // expediente em minutos (08:00 às 17:00)
+let PACIENTE_LOGADO = 'm', MEDICO_LOGADO = 'c';    // mudam quando alguém faz login (ver fazerLogin)
+
+const BAIRROS = {  // km = distância aproximada até a clínica | renda: baixa, media ou alta
+  'Jaguaribe':{km:3,renda:'baixa'}, 'Miramar':{km:4,renda:'media'}, 'Tambaú':{km:5,renda:'alta'},
+  'Manaíra':{km:6,renda:'media'},   'Altiplano':{km:7,renda:'alta'}, 'Bessa':{km:9,renda:'media'},
+  'Mangabeira':{km:11,renda:'baixa'}
+};
+const MOTIVOS = ['Controle de pressão','Retorno de exames','Dor ou desconforto','Troca de curativo','Renovar receita','Pós-cirurgia','Fisioterapia','Outro motivo'];
+const EXAMES = ['Hemograma','Glicemia','Colesterol','Raio-X','Eletrocardiograma','Ultrassom'];
+const RETORNOS = ['Sem retorno','7 dias','15 dias','30 dias'];
+
+const MEDICOS = {   // duracao = minutos de cada consulta | valor = estimativa de mercado (R$)
+  c:{nome:'Dr. Carlos Mendes', esp:'Geriatria',     valor:250, duracao:40, rosto:'CM'},
+  l:{nome:'Dra. Luiza Prado',  esp:'Clínica geral', valor:200, duracao:30, rosto:'LP'},
+  f:{nome:'Dra. Marina Lopes', esp:'Fisioterapia',  valor:120, duracao:60, rosto:'ML'}
+};
+const PACIENTES = {   // codigo = código que a clínica entrega ao paciente para ele criar a conta
+  m:{codigo:'MV-001',nome:'Maria Souza',  idade:72, tipo:'Idoso',               cpf:'123.456.789-00', bairro:'Manaíra',    km:6.8,  end:'Rua das Acácias, 120', tel:'(83) 99999-1111'},
+  j:{codigo:'MV-002',nome:'José Lima',    idade:68, tipo:'Pós-operatório',      cpf:'234.567.890-11', bairro:'Tambaú',     km:4.7,  end:'Av. Cabo Branco, 800', tel:'(83) 99999-2222'},
+  a:{codigo:'MV-003',nome:'Ana Costa',    idade:81, tipo:'Mobilidade reduzida', cpf:'345.678.901-22', bairro:'Bessa',      km:9.3,  end:'Rua do Sol, 45',       tel:'(83) 99999-3333'},
+  p:{codigo:'MV-004',nome:'Pedro Alves',  idade:45, tipo:'Pós-operatório',      cpf:'456.789.012-33', bairro:'Altiplano',  km:7.8,  end:'Rua Verde, 300',       tel:'(83) 99999-4444'},
+  r:{codigo:'MV-005',nome:'Rita Gomes',   idade:77, tipo:'Idoso',               cpf:'567.890.123-44', bairro:'Mangabeira', km:11.6, end:'Rua das Flores, 90',   tel:'(83) 99999-5555'},
+  t:{codigo:'MV-006',nome:'Tereza Nunes', idade:84, tipo:'Mobilidade reduzida', cpf:'678.901.234-55', bairro:'Miramar',    km:3.9,  end:'Av. Epitácio, 410',    tel:'(83) 99999-6666'}
+};
+// Contas de teste. Paciente novo só cria conta com o código da clínica (ver fazerCadastro).
+let CONTAS = [
+  {nome:'Maria Souza',   email:'maria@teste.com',  senha:'123', perfil:'pac', pac:'m'},
+  {nome:'Carlos Mendes', email:'carlos@teste.com', senha:'123', perfil:'med', med:'c'},
+  {nome:'Luiza Prado',   email:'luiza@teste.com',  senha:'123', perfil:'med', med:'l'},
+  {nome:'Helena Duarte', email:'helena@teste.com', senha:'123', perfil:'ges'}
+];
+const STATUS = ['Agendada','A caminho','Em atendimento','Concluída','Cancelada'];
+const COR_STATUS = ['s0','s1','s1','s2','s3'];
+// pac = paciente, med = médico, status = posição na lista STATUS, mod = 'domicilio' ou 'clinica'
+// Depois de atendida, a consulta guarda: nota (prontuário), receita, exames e retorno
+let CONSULTAS = [
+  {id:1,pac:'j',med:'c',dia:'25/11',hora:'09:00',motivo:'Pós-cirurgia',status:3,nota:'Cicatrização boa. Manter repouso e retorno em 15 dias.',retorno:'15 dias'},
+  {id:2,pac:'m',med:'c',dia:'27/11',hora:'14:00',motivo:'Controle de pressão',status:0},
+  {id:3,pac:'a',med:'f',dia:'26/11',hora:'11:00',motivo:'Fisioterapia',status:1},
+  {id:4,pac:'p',med:'l',dia:'27/11',hora:'10:00',motivo:'Troca de curativo',status:0},
+  {id:5,pac:'m',med:'c',dia:'28/11',hora:'09:00',motivo:'Retorno de exames',status:0},
+  {id:6,pac:'r',med:'c',dia:'26/11',hora:'15:00',motivo:'Dor ou desconforto',status:4},
+  {id:7,pac:'t',med:'f',dia:'26/11',hora:'16:00',motivo:'Fisioterapia',status:0,mod:'clinica'},
+  {id:8,pac:'m',med:'c',dia:'10/11',hora:'09:00',motivo:'Controle de pressão',status:3,nota:'Pressão controlada. Manter dieta com pouco sal.',receita:'Losartana 50 mg, 1 comprimido pela manhã.',exames:['Hemograma','Colesterol'],retorno:'15 dias'},
+  {id:9,pac:'m',med:'l',dia:'20/10',hora:'10:00',motivo:'Renovar receita',status:3,mod:'clinica',nota:'Receita renovada. Sem queixas.',receita:'Sinvastatina 20 mg, 1 comprimido à noite.',retorno:'Sem retorno'}
+];
+let NOTIFICACOES = [{para:'todos',titulo:'Bem-vindo à MedViva',texto:'Agende sua consulta em casa ou na clínica pelo app.',quando:'26/11 08:00'}];
+let proximoId = 10;
+const CHECKLIST = [  // [nome, [[tarefa, feita?]]]  -> alimenta a tela Digitalização
+  ['App e e-commerce',[['Cadastro e login por perfil',1],['Agendamento online',1],['Pagamento por Pix e cartão',0],['Acompanhar chegada do médico',0]]],
+  ['ERP/CRM e nuvem',[['Prontuário eletrônico na nuvem',1],['Migrar fichas de papel',0],['Cobrança e conciliação automáticas',0],['Backup diário',1]]],
+  ['IA e automação',[['Lembretes automáticos por WhatsApp',1],['Chatbot de dúvidas frequentes',0],['Confirmação automática da consulta',0]]],
+  ['Ética, segurança e LGPD (obrigatório)',[['Consentimento no cadastro',1],['Acesso por perfil, só o necessário',1],['Criptografia dos dados',0],['Política de privacidade publicada',0],['Treinar a equipe em LGPD',0]]]
+];
+const METAS = {  // metas editáveis por período (dia = mês ÷ 30, semana = mês ÷ 4)
+  dia:   {cons:2,  falt:8,conf:10,rec:400,   app:70},
+  semana:{cons:15, falt:8,conf:10,rec:3000,  app:70},
+  mes:   {cons:60, falt:8,conf:10,rec:12000, app:70}
+};
+const FATOR_PERIODO = {dia:1/30, semana:1/4, mes:1};   // para converter o valor do mês
+
+/* ===== 2. ESTADO DA TELA ===== */
+let perfil = null, aba = 0;                 // perfil: 'pac' | 'med' | 'ges'
+let modoLogin = 'entrar';                   // login: 'entrar' ou 'cadastro'
+let usuario = null;                          // conta de quem está logado
+let emailLembrado = '';
+const novoVazio = () => ({passo:1, mod:'domicilio', esp:'', med:'', dia:DIAS[0], hora:'', motivo:'', pgto:'Pix'});
+let novo = novoVazio();                      // agendamento em fases
+let remarcando = null;                       // {id, dia} quando o paciente remarca
+let atrasando = null;                        // id da consulta em que o paciente avisa atraso
+let editando = null;                         // id do paciente em edição (gestão)
+let filtroStatus = '-1', periodo = 'mes', simKm = 8;
+
+/* ===== 3. FUNÇÕES AJUDANTES ===== */
+const $ = s => document.querySelector(s);
+const dinheiro = v => 'R$ ' + v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const iniciais = n => n.split(' ').map(x=>x[0]).slice(0,2).join('');
+const selo = s => `<span class="bg ${COR_STATUS[s]}">${STATUS[s]}</span>`;
+const aviso = t => {const e=$('#toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2400)};
+const minParaHora = m => String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const horaParaMin = h => +h.slice(0,2)*60 + +h.slice(3);
+const achar = id => CONSULTAS.find(c=>c.id==id);
+const ativas = () => CONSULTAS.filter(c=>c.status!=4);
+const localTxt = c => c.mod=='clinica' ? 'Na clínica' : 'Domicílio';
+// --- Deslocamento: distância, tempo e valor ---
+const tempoMin = km => Math.round(MIN_BASE + km*MIN_POR_KM);
+function calcTaxa(km,renda){   // valor cobrado do paciente
+  let v=Math.max(TAXA_MIN, km*TAXA_KM);
+  if(renda=='baixa') v=v*(1-DESCONTO_SOCIAL);
+  return Math.round(v*100)/100;
+}
+const rendaPac = id => (BAIRROS[PACIENTES[id].bairro]||{}).renda;
+const taxaPac = id => calcTaxa(PACIENTES[id].km, rendaPac(id));          // taxa de hoje do paciente
+const taxaC = c => c.taxa;                                              // taxa guardada na consulta (não muda se o km mudar depois)
+const custoDeslocC = c => c.mod=='domicilio' ? CUSTO_BASE + CUSTO_KM*c.km : 0;   // custo real da clínica nessa visita
+// Prepara uma consulta: guarda valor, distância e taxa no momento do agendamento
+function prepararConsulta(c){
+  c.mod = c.mod || 'domicilio';
+  c.valor = MEDICOS[c.med].valor;
+  c.km = PACIENTES[c.pac].km;
+  c.taxa = c.mod=='clinica' ? 0 : taxaPac(c.pac);
+  return c;
+}
+// Ícones em SVG (para criar um novo, adicione uma linha aqui e use svgIcone('nome'))
+const ICONES = {
+  grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+  users:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6M16 4.5a3.5 3.5 0 010 7M18 14c2.5.5 4 2.5 4 6"/>',
+  cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  file:'<path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+  chk:'<path d="M4 12l5 5L20 6"/>',
+  chart:'<path d="M4 20V4M4 20h16M8 16v-5M13 16V8M18 16v-3"/>',
+  shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/>',
+  wal:'<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 15h2"/>',
+  pulse:'<path d="M3 12h4l2-6 4 12 2-6h6"/>',
+  heart:'<path d="M12 20s-8-5-8-11a4.5 4.5 0 018-2.5A4.5 4.5 0 0120 9c0 6-8 11-8 11z"/>',
+  bell:'<path d="M6 16v-5a6 6 0 0112 0v5l2 2H4zM10 21h4"/>',
+  pct:'<path d="M19 5L5 19"/><circle cx="7" cy="7" r="2"/><circle cx="17" cy="17" r="2"/>',
+  pill:'<rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-45 12 12)"/><path d="M9 9l6 6"/>',
+  target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>'
+};
+const svgIcone = n => `<svg class="i" viewBox="0 0 24 24">${ICONES[n]}</svg>`;
+const especialidades = () => [...new Set(Object.values(MEDICOS).map(m=>m.esp))];
+
+// Horários livres de um médico em um dia, respeitando a duração da consulta
+function horariosLivres(idMed, dia, ignorarId){
+  const dur = MEDICOS[idMed].duracao;
+  const ocupadas = CONSULTAS.filter(c=>c.med==idMed && c.dia==dia && c.status!=4 && c.id!=ignorarId);
+  const livres = [];
+  for(let ini=HORA_INICIO; ini+dur<=HORA_FIM; ini+=dur){
+    const fim = ini+dur;
+    if(ini<13*60 && fim>12*60) continue;                         // pausa do almoço (12h às 13h)
+    const bate = ocupadas.some(c=>{const ci=horaParaMin(c.hora); return ini<ci+dur && fim>ci});
+    if(!bate) livres.push(minParaHora(ini));
+  }
+  return livres;
+}
+function notificar(para, titulo, texto){ NOTIFICACOES.unshift({para,titulo,texto,quando:HOJE+' '+new Date().toTimeString().slice(0,5)}) }
+function progresso(){let t=0,f=0;CHECKLIST.forEach(b=>b[1].forEach(x=>{t++;f+=x[1]}));return Math.round(f/t*100)}
+// --- Números do painel (calculados a partir das consultas) ---
+const consultasMes = () => BASE_CONSULTAS + ativas().length;
+const receitaMes = () => BASE_RECEITA + ativas().reduce((t,c)=>t+c.valor+c.taxa,0);
+const despesaMes = () => FIXOS_TOTAL + Math.round(receitaMes()*TAXA_PAGTO)
+  + REPASSE_MEDICO*(BASE_VALOR_CONSULTAS + ativas().reduce((t,c)=>t+c.valor,0))
+  + BASE_DESLOC + Math.round(ativas().reduce((t,c)=>t+custoDeslocC(c),0));
+const ticketMedio = () => Object.values(MEDICOS).reduce((t,m)=>t+m.valor,0)/Object.keys(MEDICOS).length;
+// --- Previsão de lucro: se a clínica bater as metas do mês, quanto sobra? ---
+function previsaoLucro(){
+  const m=METAS.mes;
+  const repasse=Math.round(REPASSE_MEDICO*m.cons*ticketMedio()), taxas=Math.round(m.rec*TAXA_PAGTO), desl=Math.round(PCT_DOMICILIO*m.cons*(CUSTO_BASE+CUSTO_KM*KM_MEDIO));
+  const desp=FIXOS_TOTAL+repasse+taxas+desl, lucro=m.rec-desp;
+  const sobraPorConsulta=m.rec/m.cons-(repasse+taxas+desl)/m.cons;          // o que sobra de cada consulta para pagar os custos fixos
+  return {rec:m.rec,repasse,taxas,desl,desp,lucro,margem:Math.round(lucro/m.rec*100),pe:Math.ceil(FIXOS_TOTAL/Math.max(1,sobraPorConsulta))};
+}
+// Detalhes de uma consulta já atendida (usado no histórico do paciente e no prontuário)
+const detalhes = c => (c.nota?`<p class="ds" style="margin:8px 0 0"><b>Anotações:</b> ${c.nota}</p>`:'')+(c.receita?`<p class="ds" style="margin:4px 0 0"><b>Receita:</b> ${c.receita}</p>`:'')+(c.exames&&c.exames.length?`<p class="ds" style="margin:4px 0 0"><b>Exames pedidos:</b> ${c.exames.join(', ')}</p>`:'')+(c.retorno&&c.retorno!='Sem retorno'?`<p class="ds" style="margin:4px 0 0"><b>Retorno:</b> em ${c.retorno}</p>`:'');
+CONSULTAS.forEach(prepararConsulta);   // roda uma vez, depois que as funções acima existem
+
+/* ===== 4. GRÁFICOS (SVG simples) ===== */
+function graficoReceita(){
+  const W=600,H=230,pl=40,pb=26,meses=['Jun','Jul','Ago','Set','Out','Nov'];
+  const R=[4.2,5.1,5.9,6.6,7.2,receitaMes()/1000], D=[3.9,4.5,4.9,5.4,5.7,despesaMes()/1000], max=Math.ceil(Math.max(...R)/2)*2;
+  const x=i=>pl+i*(W-pl-12)/5, y=v=>H-pb-v/max*(H-pb-12), pts=a=>a.map((v,i)=>x(i)+','+y(v)).join(' ');
+  const grade=[0,1,2,3,4].map(k=>{const v=max*k/4;return `<line x1="${pl}" x2="${W-6}" y1="${y(v)}" y2="${y(v)}" stroke="var(--bd)" stroke-dasharray="4 4"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--mu)">${v}k</text>`}).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%">${grade}<polygon points="${x(0)},${y(0)} ${pts(R)} ${x(5)},${y(0)}" fill="var(--pr)" opacity=".13"/>
+  <polyline points="${pts(R)}" fill="none" stroke="var(--pr)" stroke-width="2.5"/><polyline points="${pts(D)}" fill="none" stroke="var(--ac)" stroke-width="2.5" stroke-dasharray="6 4"/>
+  ${meses.map((m,i)=>`<text x="${x(i)}" y="${H-6}" text-anchor="middle" font-size="11" fill="var(--mu)">${m}</text>`).join('')}</svg>`;
+}
+function graficoPerfil(){
+  const fatias=[['Idosos',45,'var(--pr)'],['Pós-operatório',30,'var(--ac)'],['Mobilidade reduzida',25,'var(--p2)']], C=2*Math.PI*60; let deslocamento=0;
+  const arcos=fatias.map(f=>{const l=C*f[1]/100,e=`<circle cx="80" cy="80" r="60" fill="none" stroke="${f[2]}" stroke-width="22" stroke-dasharray="${l-2} ${C-l+2}" stroke-dashoffset="${-deslocamento}"/>`;deslocamento+=l;return e}).join('');
+  return `<svg viewBox="0 0 160 160" width="150" style="display:block;margin:0 auto 10px"><g transform="rotate(-90 80 80)">${arcos}</g><text x="80" y="86" text-anchor="middle" font-size="22" font-weight="800" fill="var(--tx)">${Object.keys(PACIENTES).length}</text></svg>
+  ${fatias.map(f=>`<div class="lg2"><span><i class="dot" style="background:${f[2]}"></i>${f[0]}</span><b>${f[1]}%</b></div>`).join('')}`;
+}
+
+/* ===== 5. AÇÕES (cada botão chama uma destas) ===== */
+// --- Login e cadastro: só pacientes da clínica criam conta, com o código que a clínica entrega ---
+const trocarModo = m => {modoLogin=m;render()};
+const entrar = p => {perfil=p;aba=0;novo=novoVazio();remarcando=null;atrasando=null;render()};
+function fazerLogin(){
+  const email=$('#lg_email').value.trim().toLowerCase(), senha=$('#lg_senha').value;
+  const conta=CONTAS.find(c=>c.email==email&&c.senha==senha);
+  if(!conta) return aviso('E-mail ou senha incorretos. Ainda não tem conta? Cadastre-se.');
+  emailLembrado=$('#lg_lembrar').checked?email:'';
+  usuario=conta;
+  if(conta.pac) PACIENTE_LOGADO=conta.pac;     // cada conta enxerga os próprios dados
+  if(conta.med) MEDICO_LOGADO=conta.med;
+  entrar(conta.perfil);
+}
+function fazerCadastro(){
+  const codigo=$('#lg_codigo').value.trim().toUpperCase(), email=$('#lg_email').value.trim().toLowerCase(), senha=$('#lg_senha').value;
+  if(!codigo||!email||!senha) return aviso('Preencha todos os campos');
+  const pac=Object.keys(PACIENTES).find(k=>PACIENTES[k].codigo==codigo);
+  if(!pac) return aviso('Código não encontrado. Peça o seu código à clínica.');
+  if(CONTAS.some(c=>c.pac==pac)) return aviso('Este código já tem uma conta');
+  if(CONTAS.some(c=>c.email==email)) return aviso('Este e-mail já tem cadastro');
+  CONTAS.push({nome:PACIENTES[pac].nome,email,senha,perfil:'pac',pac});
+  emailLembrado=email; modoLogin='entrar'; aviso('Conta criada! Agora faça o login.'); render();
+}
+const esqueceuSenha = () => aviso('Enviamos um link para recuperar a senha no seu e-mail');
+const sair = () => {perfil=null;modoLogin='entrar';render()};
+const irParaAba = i => {aba=i;render()};
+// --- Paciente: agendamento em fases ---
+const escolherModalidade = m => {novo.mod=m;render()};
+const escolherEspecialidade = e => {novo.esp=e;novo.passo=2;render()};
+const escolherMedico = m => {novo.med=m;novo.hora='';novo.passo=3;render()};
+const escolherDia = d => {novo.dia=d;novo.hora='';render()};
+const escolherHora = h => {novo.hora=h;novo.passo=4;render()};
+const escolherMotivo = m => {novo.motivo=m;render()};
+const voltarPasso = () => {novo.passo--;render()};
+const escolherPagamento = f => {novo.pgto=f;render()};
+function pagarEConfirmar(){
+  CONSULTAS.push(prepararConsulta({id:proximoId++,pac:PACIENTE_LOGADO,med:novo.med,dia:novo.dia,hora:novo.hora,motivo:novo.motivo||'Consulta',mod:novo.mod,status:0}));
+  aviso('Pagamento por '+novo.pgto+' confirmado. Consulta agendada!');
+  novo=novoVazio(); aba=1; render();
+}
+const cancelar = id => {achar(id).status=4;aviso('Consulta cancelada');render()};
+const abrirRemarcar = id => {atrasando=null;remarcando={id,dia:achar(id).dia};render()};
+const diaRemarcar = d => {remarcando.dia=d;render()};
+function confirmarRemarcar(hora){const c=achar(remarcando.id);c.dia=remarcando.dia;c.hora=hora;remarcando=null;aviso('Consulta remarcada para '+c.dia+' às '+hora);render()}
+const abrirAtraso = id => {remarcando=null;atrasando=id;render()};
+function avisarAtraso(id,min){const c=achar(id);c.atraso=min;atrasando=null;aviso('O médico foi avisado do seu atraso de '+min+' min');render()}
+// --- Médico: a consulta passa por 4 fases ---
+function iniciarDeslocamento(id){const c=achar(id);c.status=1;notificar(c.pac,'O médico está a caminho',MEDICOS[c.med].nome+' saiu para o seu endereço. Tempo estimado: '+tempoMin(c.km)+' min.');aviso('Paciente avisado');render()}
+function iniciarAtendimento(id){achar(id).status=2;aviso('Atendimento iniciado. Escreva o prontuário na aba Em atendimento.');render()}
+function medicoAtrasa(id){const c=achar(id);notificar(c.pac,'Pequeno atraso','O médico vai atrasar cerca de 15 min. Pedimos desculpas.');aviso('Paciente avisado do atraso');render()}
+function concluirAtendimento(id){
+  const c=achar(id);
+  c.status=3; c.nota=$('#nota'+id).value||'Atendimento realizado sem intercorrências.';
+  c.receita=$('#rec'+id).value.trim(); c.exames=EXAMES.filter((x,i)=>$('#ex'+id+'_'+i).checked); c.retorno=$('#ret'+id).value;
+  if(c.receita||c.exames.length) notificar(c.pac,'Receita e exames disponíveis','Veja no seu Histórico.');
+  if(c.retorno!='Sem retorno') notificar(c.pac,'Retorno recomendado','Seu médico sugeriu retorno em '+c.retorno+'. Agende na aba Agendar consulta.');
+  aviso('Prontuário salvo');render();
+}
+// --- Gestão ---
+const mudarStatus = (id,s) => {achar(id).status=+s;render()};
+const editarPaciente = id => {editando=id;render()};
+const sugerirKm = b => {$('#e_km').value=BAIRROS[b].km};   // ao trocar o bairro, sugere a distância aproximada
+function salvarPaciente(){const p=PACIENTES[editando];p.nome=$('#e_nome').value;p.tel=$('#e_tel').value;p.end=$('#e_end').value;p.bairro=$('#e_bairro').value;p.km=+$('#e_km').value||p.km;editando=null;aviso('Dados atualizados (consultas já feitas mantêm a taxa antiga)');render()}
+function enviarAviso(){const t=$('#av_texto').value.trim();if(!t)return aviso('Escreva a mensagem');notificar($('#av_para').value,'Aviso da clínica',t);aviso('Aviso enviado');render()}
+const marcarTarefa = (b,x,v) => {CHECKLIST[b][1][x][1]=v?1:0;render()};
+const mudarPeriodo = p => {periodo=p;render()};
+const mudarSimKm = v => {simKm=Math.max(0,+v||0);render()};
+const mudarMeta = (campo,v) => {METAS[periodo][campo]=+v;render()};
+
+/* ===== 6. TELAS DO PACIENTE ===== */
+const cabecalho = (t,s) => `<h2>${t}</h2><p class="sub">${s}</p>`;
+
+function telaAgendar(){   // 4 fases: especialidade -> médico -> dia e hora -> pagamento
+  const nomes=['Especialidade','Médico','Dia e hora','Pagamento'];
+  const barra=`<div class="passos">${nomes.map((n,i)=>`<span class="${i+1==novo.passo?'on':i+1<novo.passo?'ok':''}">${i+1}. ${n}</span>`).join('')}</div>`;
+  const voltar = novo.passo>1 ? `<button class="btn s" onclick="voltarPasso()">← Voltar</button>` : '';
+  let corpo='';
+  if(novo.passo==1){
+    corpo=`<div class="c" style="margin-bottom:12px"><h3>Onde será a consulta?</h3><p class="ds">${novo.mod=='clinica'?'Na clínica: '+CLINICA.end+'. Sem taxa de deslocamento.':'Domicílio: o médico vai até você. A taxa depende da distância.'}</p>
+    <div>${[['domicilio','Domicílio'],['clinica','Na clínica']].map(x=>`<button class="chip ${novo.mod==x[0]?'on':''}" onclick="escolherModalidade('${x[0]}')">${x[1]}</button>`).join('')}</div></div>`+
+    especialidades().map(e=>`<button class="card-btn" onclick="escolherEspecialidade('${e}')"><b style="flex:1">${e}</b>›</button>`).join('');
+  }
+  if(novo.passo==2){
+    corpo=Object.entries(MEDICOS).filter(([k,m])=>m.esp==novo.esp).map(([k,m])=>
+      `<button class="card-btn" onclick="escolherMedico('${k}')"><span class="rosto">${m.rosto}</span><span style="flex:1"><b>${m.nome}</b><small>${m.esp} · consulta de ${m.duracao} min</small></span><b>${dinheiro(m.valor)}</b></button>`).join('');
+  }
+  if(novo.passo==3){
+    const livres=horariosLivres(novo.med,novo.dia);
+    corpo=`<div class="c"><h3>${MEDICOS[novo.med].nome}</h3><p class="ds">Cada consulta dura ${MEDICOS[novo.med].duracao} min. Só aparecem horários livres.</p>
+    <label>Dia</label><div>${DIAS.map(d=>`<button class="chip ${d==novo.dia?'on':''}" onclick="escolherDia('${d}')">${d}</button>`).join('')}</div>
+    <label>Horário</label><div>${livres.length?livres.map(h=>`<button class="chip" onclick="escolherHora('${h}')">${h}</button>`).join(''):'<p class="mu">Sem horários neste dia.</p>'}</div></div>`;
+  }
+  if(novo.passo==4){   // resumo + motivo em menu + forma de pagamento, tudo na mesma página
+    const m=MEDICOS[novo.med], dom=novo.mod=='domicilio', p=PACIENTES[PACIENTE_LOGADO], tx=dom?taxaPac(PACIENTE_LOGADO):0;
+    corpo=`<div class="g g2"><div class="c"><h3>Motivo e pagamento</h3><p class="ds">É só tocar nas opções, sem digitar.</p>
+    <label>Motivo da consulta</label><div>${MOTIVOS.map(x=>`<button class="chip ${x==novo.motivo?'on':''}" onclick="escolherMotivo('${x}')">${x}</button>`).join('')}</div>
+    <label>Forma de pagamento</label><div>${['Pix','Cartão de crédito'].map(f=>`<button class="chip ${f==novo.pgto?'on':''}" onclick="escolherPagamento('${f}')">${f}</button>`).join('')}</div></div>
+    <div class="c"><h3>Resumo</h3><p class="ds">${m.nome} · ${m.esp}<br>${novo.dia} às ${novo.hora} (${m.duracao} min)<br>${dom?'Domicílio · '+p.km+' km da clínica · deslocamento de cerca de '+tempoMin(p.km)+' min':'Na clínica · '+CLINICA.end}</p>
+    Consulta: ${dinheiro(m.valor)}<br>${dom?'Deslocamento: '+dinheiro(tx)+(rendaPac(PACIENTE_LOGADO)=='baixa'?'<br><small>Tarifa social aplicada ao seu bairro</small>':''):'Sem taxa de deslocamento'}<br><b style="font-size:28px;color:var(--pr)">${dinheiro(m.valor+tx)}</b><br><br><button class="btn o" onclick="pagarEConfirmar()">Pagar e confirmar</button></div></div>`;
+  }
+  return cabecalho('Agendar consulta','O valor aparece antes de confirmar.')+barra+corpo+voltar;
+}
+
+function telaMinhasConsultas(){   // só o que ainda vai acontecer; o resto fica no Histórico
+  const lista=CONSULTAS.filter(c=>c.pac==PACIENTE_LOGADO&&c.status<3).map(c=>{
+    const m=MEDICOS[c.med];
+    let painel='';
+    if(remarcando && remarcando.id==c.id){
+      const livres=horariosLivres(c.med,remarcando.dia,c.id);
+      painel=`<div style="width:100%;border-top:1px solid var(--bd);padding-top:12px"><label>Novo dia</label><div>${DIAS.map(d=>`<button class="chip ${d==remarcando.dia?'on':''}" onclick="diaRemarcar('${d}')">${d}</button>`).join('')}</div>
+      <label>Novo horário</label><div>${livres.map(h=>`<button class="chip" onclick="confirmarRemarcar('${h}')">${h}</button>`).join('')||'<span class="mu">Sem horários.</span>'}</div></div>`;
+    } else if(atrasando==c.id){
+      painel=`<div style="width:100%;border-top:1px solid var(--bd);padding-top:12px"><label>Quanto tempo você vai atrasar?</label><div>${[10,20,30].map(n=>`<button class="chip" onclick="avisarAtraso(${c.id},${n})">${n} min</button>`).join('')}</div></div>`;
+    }
+    const botoes=c.status==0?`<div><button class="btn s" onclick="abrirRemarcar(${c.id})">Remarcar</button><button class="btn s" onclick="abrirAtraso(${c.id})">Vou atrasar</button><button class="btn r" onclick="cancelar(${c.id})">Cancelar</button></div>`:'';
+    return `<div class="c ap" style="margin-bottom:12px"><div><b>${c.dia} às ${c.hora}</b> ${selo(c.status)}<br>${m.nome} — ${c.motivo}<br><small>${localTxt(c)} · ${dinheiro(c.valor+c.taxa)}${c.mod=='domicilio'?' com deslocamento':''}</small>${c.atraso?`<br><small class="s1">Você avisou atraso de ${c.atraso} min</small>`:''}</div>${botoes}${painel}</div>`;
+  }).join('');
+  return cabecalho('Minhas consultas','Acompanhe, remarque, avise atrasos ou cancele.')+(lista||'<div class="c">Nenhuma consulta marcada.</div>');
+}
+
+function telaHistorico(){   // todas as consultas já realizadas (ou canceladas) do paciente
+  const lista=CONSULTAS.filter(c=>c.pac==PACIENTE_LOGADO&&(c.status==3||c.status==4)).map(c=>
+    `<div class="c" style="margin-bottom:12px"><div class="ap"><div><b>${c.dia} às ${c.hora}</b> · ${MEDICOS[c.med].nome}<br><small>${c.motivo} · ${localTxt(c)}</small></div>${selo(c.status)}</div>${detalhes(c)}</div>`).join('');
+  return cabecalho('Histórico','Todas as suas consultas já realizadas, com receitas, exames e retornos.')+(lista||'<div class="c">Você ainda não tem consultas realizadas.</div>');
+}
+
+function telaNotificacoes(){
+  const lista=NOTIFICACOES.filter(n=>n.para=='todos'||n.para==PACIENTE_LOGADO);
+  return cabecalho('Notificações','Avisos do médico e da clínica.')+lista.map(n=>`<div class="c" style="margin-bottom:12px"><b>${n.titulo}</b> <small>${n.quando}</small><p class="ds" style="margin:6px 0 0">${n.texto}</p></div>`).join('');
+}
+
+function telaMeusDados(){
+  const p=PACIENTES[PACIENTE_LOGADO];
+  return `${cabecalho('Meus dados','Somente você vê seu CPF completo.')}<div class="g"><div class="c"><h3>${p.nome}</h3><p class="ds">${p.idade} anos · código ${p.codigo}</p>CPF: ${p.cpf}<br>${p.end} — ${p.bairro}<br>${p.tel}<br><br><small>Você está a ${p.km} km da clínica (cerca de ${tempoMin(p.km)} min de deslocamento). Taxa de deslocamento: ${dinheiro(taxaPac(PACIENTE_LOGADO))}${rendaPac(PACIENTE_LOGADO)=='baixa'?' (tarifa social)':''}</small><br><small>Clínica: ${CLINICA.end}</small></div>
+  <div class="c"><h3>Quem acessa meus dados</h3><p class="ds">Princípio do mínimo necessário (LGPD)</p>Médico: nome, idade, endereço e motivo.<br>Clínica: nome, bairro e pagamentos. Sem CPF e sem prontuário.<label class="chk" style="margin-top:10px"><input type="checkbox" checked> Autorizo o uso dos meus dados de saúde</label></div></div>`;
+}
+
+/* ===== 7. TELAS DO MÉDICO ===== */
+function cartaoVisita(c, botoes){
+  const p=PACIENTES[c.pac];   // médico NÃO vê CPF nem o valor da consulta
+  const local=c.mod=='clinica'?'Na clínica':p.end+' — '+p.bairro;
+  return `<div class="c" style="margin-bottom:12px"><div class="ap"><div class="pc"><div class="av s">${iniciais(p.nome)}</div><div><b>${p.nome}, ${p.idade} anos</b><small>${local}</small><small>Motivo: ${c.motivo}</small>${c.mod=='domicilio'?`<small>Deslocamento: ${c.km} km · cerca de ${tempoMin(c.km)} min · taxa ${dinheiro(c.taxa)} (calculada pelo app)</small>`:''}${c.atraso?`<small class="s1">Atenção: paciente avisou atraso de ${c.atraso} min</small>`:''}</div></div><div style="text-align:right"><b>${c.dia} às ${c.hora}</b><br>${localTxt(c)} ${selo(c.status)}</div></div>${botoes||''}</div>`;
+}
+function telaPendentes(){
+  const lista=CONSULTAS.filter(c=>c.med==MEDICO_LOGADO&&(c.status==0||c.status==1));
+  return cabecalho('Pendentes','Visitas que ainda não começaram. O médico vê a taxa de deslocamento (calculada pelo app), mas não vê CPF nem o valor da consulta.')+
+    (lista.map(c=>cartaoVisita(c, c.status==0
+      ? `<div style="margin-top:12px">${c.mod=='clinica'
+          ? `<button class="btn o" onclick="iniciarAtendimento(${c.id})">Paciente chegou: iniciar atendimento</button>`
+          : `<button class="btn" onclick="iniciarDeslocamento(${c.id})">Iniciar deslocamento (avisa o paciente)</button>`}<button class="btn s" onclick="medicoAtrasa(${c.id})">Vou atrasar 15 min</button></div>`
+      : `<div style="margin-top:12px"><button class="btn o" onclick="iniciarAtendimento(${c.id})">Cheguei: iniciar atendimento</button></div>`)).join('')||'<div class="c">Nenhuma visita pendente.</div>');
+}
+function telaEmAtendimento(){   // anotações + receita + exames + retorno, tudo na mesma tela
+  const lista=CONSULTAS.filter(c=>c.med==MEDICO_LOGADO&&c.status==2);
+  return cabecalho('Em atendimento','Escreva o prontuário, prescreva medicações, peça exames e defina o retorno.')+
+    (lista.map(c=>cartaoVisita(c,`<div style="margin-top:12px"><label>Anotações do prontuário</label><textarea id="nota${c.id}" rows="3"></textarea>
+    <label>Prescrição de medicações</label><textarea id="rec${c.id}" rows="2" placeholder="Ex.: Losartana 50 mg, 1 comprimido pela manhã"></textarea>
+    <label>Exames solicitados</label><div class="exs">${EXAMES.map((x,i)=>`<label class="chk"><input type="checkbox" id="ex${c.id}_${i}"> ${x}</label>`).join('')}</div>
+    <label>Retorno</label><select id="ret${c.id}" style="max-width:220px">${RETORNOS.map(r=>`<option>${r}</option>`).join('')}</select>
+    <button class="btn o" onclick="concluirAtendimento(${c.id})">Salvar e concluir</button></div>`)).join('')||'<div class="c">Nenhum atendimento em andamento.</div>');
+}
+function telaProntuarios(){
+  const lista=CONSULTAS.filter(c=>c.med==MEDICO_LOGADO&&c.nota);
+  return cabecalho('Prontuários','Registros dos atendimentos concluídos.')+(lista.map(c=>`<div class="c" style="margin-bottom:12px"><b>${PACIENTES[c.pac].nome}</b> · ${c.dia}${detalhes(c)}</div>`).join('')||'<div class="c">Nenhum prontuário ainda.</div>');
+}
+function telaReceitas(){
+  const lista=CONSULTAS.filter(c=>c.med==MEDICO_LOGADO&&(c.receita||(c.exames&&c.exames.length)));
+  return cabecalho('Exames e receitas','Tudo o que você prescreveu e pediu aos pacientes.')+(lista.map(c=>`<div class="c" style="margin-bottom:12px"><b>${PACIENTES[c.pac].nome}</b> · ${c.dia}${c.receita?`<p class="ds" style="margin:8px 0 0"><b>Receita:</b> ${c.receita}</p>`:''}${c.exames&&c.exames.length?`<p class="ds" style="margin:4px 0 0"><b>Exames:</b> ${c.exames.join(', ')}</p>`:''}${c.retorno&&c.retorno!='Sem retorno'?`<p class="ds" style="margin:4px 0 0"><b>Retorno:</b> em ${c.retorno}</p>`:''}</div>`).join('')||'<div class="c">Nada prescrito ainda.</div>');
+}
+
+/* ===== 8. TELAS DA GESTÃO (sem CPF e sem prontuário) ===== */
+const cartao=(rotulo,valor,sub,nomeIcone)=>`<div class="c kp"><div class="l">${rotulo}</div><b>${valor}</b><div>${sub}</div><div class="ch">${svgIcone(nomeIcone)}</div></div>`;
+
+function telaVisaoGeral(){
+  const hoje=CONSULTAS.filter(c=>c.dia==HOJE&&c.status!=4), pr=progresso();
+  return `${cabecalho('Olá, '+usuario.nome.split(' ')[0],'Quinta-feira, 26 de novembro · resumo da clínica')}
+  <div class="g">${cartao('Pacientes ativos',Object.keys(PACIENTES).length,'cadastrados','users')}${cartao('Consultas hoje',hoje.length,hoje.filter(c=>c.status==3).length+' concluída(s)','cal')}${cartao('Receita do mês',dinheiro(receitaMes()),'Lucro até agora: '+dinheiro(receitaMes()-despesaMes()),'wal')}${cartao('Taxa de faltas','6%','<span class="bg s2">▼ 16 pontos</span> antes do app: 22%','pct')}</div>
+  <div class="g g2"><div class="c"><h3>Receita e despesas</h3><p class="ds">Últimos seis meses, em milhares de reais · azul = receita, laranja = despesas</p>${graficoReceita()}</div><div class="c"><h3>Perfil dos pacientes</h3><p class="ds">Por tipo de atendimento</p>${graficoPerfil()}</div></div>
+  <div class="g g2"><div class="c"><h3>Visitas de hoje</h3><p class="ds">Só o necessário para a gestão</p>${hoje.map(c=>`<div class="ap" style="padding:8px 0;border-top:1px solid var(--bd)"><div class="pc"><div class="av s">${iniciais(PACIENTES[c.pac].nome)}</div><div><b>${PACIENTES[c.pac].nome}</b><small>${MEDICOS[c.med].nome} · ${c.hora} · ${localTxt(c)}</small></div></div>${selo(c.status)}</div>`).join('')}</div>
+  <div class="c"><h3>Digitalização</h3><p class="ds">Progresso geral do plano</p><b style="font-size:34px;color:var(--pr)">${pr}%</b><div class="bar"><i style="width:${pr}%"></i></div></div></div>`;
+}
+function telaAgendaGeral(){
+  const lista=CONSULTAS.filter(c=>filtroStatus<0||c.status==filtroStatus);
+  return `${cabecalho('Agenda geral','Todas as visitas. A gestão não vê CPF nem prontuário.')}<div class="c"><div style="max-width:260px"><label>Filtrar por status</label><select onchange="filtroStatus=this.value;render()"><option value="-1">Todos</option>${STATUS.map((s,i)=>`<option value="${i}" ${filtroStatus==i?'selected':''}>${s}</option>`).join('')}</select></div>
+  <div class="w"><table><tr><th>Paciente</th><th>Data</th><th>Médico</th><th>Local</th><th>Valor</th><th>Status</th></tr>${lista.map(c=>`<tr><td><b>${PACIENTES[c.pac].nome}</b></td><td>${c.dia} ${c.hora}</td><td>${MEDICOS[c.med].nome}</td><td>${localTxt(c)}<small>${c.mod=='clinica'?'':PACIENTES[c.pac].bairro}</small></td><td>${dinheiro(c.valor+c.taxa)}</td>
+  <td><select onchange="mudarStatus(${c.id},this.value)" style="margin:0;width:150px">${STATUS.map((s,i)=>`<option value="${i}" ${c.status==i?'selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('')}</table></div></div>`;
+}
+function telaPacientes(){   // editar dados (sem CPF) e avisar pacientes
+  const p=editando&&PACIENTES[editando];
+  const formEditar=p?`<div class="c" style="margin-bottom:16px"><h3>Editar ${p.nome}</h3><p class="ds">O CPF não aparece para a gestão.</p><label>Nome</label><input id="e_nome" value="${p.nome}"><label>Telefone</label><input id="e_tel" value="${p.tel}"><label>Endereço</label><input id="e_end" value="${p.end}">
+  <label>Bairro (define a faixa de renda da tarifa)</label><select id="e_bairro" onchange="sugerirKm(this.value)">${Object.keys(BAIRROS).map(b=>`<option ${b==p.bairro?'selected':''}>${b}</option>`).join('')}</select>
+  <label>Distância até a clínica (km)</label><input id="e_km" type="number" step="0.1" value="${p.km}">
+  <button class="btn" onclick="salvarPaciente()">Salvar</button><button class="btn s" onclick="editando=null;render()">Cancelar</button></div>`:'';
+  const tabela=`<div class="c" style="margin-bottom:16px"><div class="w"><table><tr><th>Paciente</th><th>Tipo</th><th>Bairro</th><th>Telefone</th><th></th></tr>${Object.entries(PACIENTES).map(([id,x])=>`<tr><td><b>${x.nome}</b><small>${x.idade} anos · ${x.codigo}</small></td><td>${x.tipo}</td><td>${x.bairro}</td><td>${x.tel}</td><td><button class="btn s" onclick="editarPaciente('${id}')">Editar</button></td></tr>`).join('')}</table></div></div>`;
+  const avisar=`<div class="c"><h3>Enviar aviso aos pacientes</h3><p class="ds">Aparece na aba Notificações do paciente.</p><label>Para quem</label><select id="av_para"><option value="todos">Todos os pacientes</option>${Object.entries(PACIENTES).map(([id,x])=>`<option value="${id}">${x.nome}</option>`).join('')}</select>
+  <label>Mensagem</label><textarea id="av_texto" rows="3"></textarea><button class="btn s" onclick="$('#av_texto').value='A clínica está fechada hoje. Suas consultas serão remarcadas. Qualquer dúvida, fale pelo WhatsApp.'">Modelo: clínica fechada</button><button class="btn" onclick="enviarAviso()">Enviar aviso</button></div>`;
+  return cabecalho('Pacientes','Edite os dados e avise os pacientes. CPF só o próprio paciente vê.')+formEditar+tabela+avisar;
+}
+function telaDigitalizacao(){
+  return cabecalho('Progresso da digitalização','Acompanhe as tecnologias escolhidas.')+`<div class="g">${CHECKLIST.map((b,bi)=>{const f=b[1].filter(x=>x[1]).length,p=Math.round(f/b[1].length*100);
+  return `<div class="c"><div class="ap"><h3>${b[0]}</h3><b style="color:var(--pr)">${p}%</b></div><div class="bar"><i style="width:${p}%"></i></div>${b[1].map((x,xi)=>`<label class="chk"><input type="checkbox" ${x[1]?'checked':''} onchange="marcarTarefa(${bi},${xi},this.checked)"> ${x[0]}</label>`).join('')}</div>`}).join('')}</div>`;
+}
+function telaIndicadores(){   // metas por dia, semana ou mês
+  const f=FATOR_PERIODO[periodo], meta=METAS[periodo];
+  const lista=[['Consultas pelo app','cons',Math.round(consultasMes()*f),true],['Taxa de faltas (%)','falt',6,false],['Tempo de confirmação (min)','conf',8,false],['Receita pelo app (R$)','rec',Math.round(receitaMes()*f),true],['Agendamentos feitos pelo app (%)','app',58,true]];
+  const botoes=[['dia','Dia'],['semana','Semana'],['mes','Mês']].map(p=>`<button class="chip ${periodo==p[0]?'on':''}" onclick="mudarPeriodo('${p[0]}')">${p[1]}</button>`).join('');
+  return `${cabecalho('Indicadores e metas','Escolha o período e edite as metas.')}<div>${botoes}</div><div class="c"><div class="w"><table><tr><th>Indicador</th><th>Atual</th><th>Meta</th><th>Status</th></tr>${lista.map(i=>{
+    const m=meta[i[1]], bateu=i[3]?i[2]>=m:i[2]<=m, perto=i[3]?i[2]>=m*.8:i[2]<=m*1.3;
+    return `<tr><td><b>${i[0]}</b></td><td>${i[2]}</td><td><input type="number" value="${m}" style="width:110px;margin:0" onchange="mudarMeta('${i[1]}',this.value)"></td><td><span class="bg s${bateu?2:perto?1:3}">${bateu?'Atingida':perto?'Perto':'Abaixo'}</span></td></tr>`}).join('')}</table></div></div>`;
+}
+function telaEstrategia(){   // defesa das estratégias do produto + metas + previsão de lucro
+  const pv=previsaoLucro(), lucroAtual=receitaMes()-despesaMes();
+  const caixa=(t,txt)=>`<div class="c"><h3>${t}</h3><p class="ds" style="margin:8px 0 0">${txt}</p></div>`;
+  const linha=(t,v,cor)=>`<div class="lg2"><span>${t}</span><b ${cor?`style="color:var(--${cor})"`:''}>${v}</b></div>`;
+  return `${cabecalho('Estratégia do produto','Por que o app é assim, por que existem metas e quanto a clínica pode lucrar.')}
+  <div class="g">${caixa('Para quem é o app','Para pacientes que já são da clínica. A clínica atendia só no balcão (offline) e esses pacientes, em geral idosos, em pós-operatório ou com mobilidade reduzida, já não conseguem ir até lá. Por isso o cadastro exige o código que a clínica entrega. O app mantém o vínculo e a receita sem precisar captar clientes novos.')}
+  ${caixa('Domicílio ou clínica','O paciente escolhe. Quem ainda consegue se locomover vai à clínica e não paga deslocamento. Quem não consegue recebe o médico em casa. Isso enche a agenda dos dois lados.')}
+  ${caixa('Preço justo','A consulta custa um valor próximo ao de mercado (estimativas do grupo, ainda a validar com a clínica). O deslocamento é calculado pelos km até o endereço de cada paciente (no app real, pelo mapa). Bairros de baixa renda pagam tarifa social, com '+Math.round(DESCONTO_SOCIAL*100)+'% de desconto na taxa, e a taxa cheia das classes média e alta ajuda a equilibrar a conta.')}
+  ${caixa('Pouca digitação','Idosos costumam não gostar de digitar. Por isso o motivo da consulta, o pagamento e as datas são escolhidos por toque em menus.')}
+  ${caixa('Cancelar e avisar atraso','O paciente cancela, remarca ou avisa atraso; o médico também avisa. Menos faltas (de 22% para 6%) e menos tempo de agenda perdido.')}
+  ${caixa('Por que existem metas','Meta é o objetivo escrito em número. Sem ela não dá para saber se o investimento digital deu certo, onde corrigir a rota ou quanto a clínica precisa faturar. A meta orienta a equipe e permite fazer a previsão de lucro.')}</div>
+  <div class="g g2"><div class="c"><h3>Previsão de lucro do mês</h3><p class="ds">Se a clínica bater as metas do mês (edite-as em Indicadores), quanto sobra?</p>
+  ${linha('Receita prevista (meta)',dinheiro(pv.rec))}${linha('Repasse aos médicos ('+Math.round(REPASSE_MEDICO*100)+'% da consulta)','- '+dinheiro(pv.repasse))}${linha('Custos fixos (recepção, aluguel, nuvem, tráfego)','- '+dinheiro(FIXOS_TOTAL))}${linha('Taxas de pagamento ('+Math.round(TAXA_PAGTO*100)+'%)','- '+dinheiro(pv.taxas))}${linha('Deslocamento das visitas em casa','- '+dinheiro(pv.desl))}
+  ${linha('Lucro previsto',dinheiro(pv.lucro),pv.lucro>=0?'ok':'er')}${linha('Margem prevista',pv.margem+'%')}${linha('Ponto de equilíbrio',pv.pe+' consultas por mês')}${linha('Lucro até agora no mês',dinheiro(lucroAtual))}
+  <div class="note">Valores são suposições do grupo: ${Math.round(PCT_DOMICILIO*100)}% das consultas em casa, distância média de ${KM_MEDIO} km e custo de R$ ${CUSTO_BASE} + R$ ${CUSTO_KM.toString().replace('.',',')} por km em cada visita. Ponto de equilíbrio = quantas consultas pagam os custos fixos.</div></div>
+  <div class="c"><h3>Clínica física</h3><p class="ds">${CLINICA.end}</p>Taxa = ${dinheiro(TAXA_KM)} por km, mínimo ${dinheiro(TAXA_MIN)}.</div></div>
+  <div class="g"><div class="c"><h3>Simulador de deslocamento</h3><p class="ds">A taxa muda conforme a distância. Digite os km e veja o valor.</p><label>Distância (km)</label><input type="number" step="0.1" min="0" value="${simKm}" onchange="mudarSimKm(this.value)">
+  ${linha('Tempo estimado','cerca de '+tempoMin(simKm)+' min')}${linha('Taxa normal',dinheiro(calcTaxa(simKm,'media')))}${linha('Tarifa social (baixa renda)',dinheiro(calcTaxa(simKm,'baixa')))}</div></div>
+  <div class="c"><h3>Taxa de cada paciente</h3><p class="ds">Cada um paga pela sua distância até a clínica</p><div class="w"><table><tr><th>Paciente</th><th>Bairro</th><th>Distância</th><th>Tempo</th><th>Faixa</th><th>Taxa</th></tr>${Object.entries(PACIENTES).map(([id,x])=>`<tr><td><b>${x.nome}</b></td><td>${x.bairro}</td><td>${x.km} km</td><td>${tempoMin(x.km)} min</td><td>${rendaPac(id)=='baixa'?'Baixa (tarifa social)':'Normal'}</td><td><b>${dinheiro(taxaPac(id))}</b></td></tr>`).join('')}</table></div></div>`;
+}
+function telaAcessos(){
+  const linhas=[['Nome e idade','Próprio','Sim','Nome'],['CPF','Próprio','Não','Não'],['Endereço completo','Próprio','Sim','Só bairro'],['Prontuário clínico','Próprio','Sim','Não'],['Valores e pagamentos','Próprios','Não','Sim'],['Taxa de deslocamento','Própria','Sim','Sim'],['Indicadores da clínica','Não','Não','Sim']];
+  return `${cabecalho('Acessos por perfil (LGPD)','Cada perfil acessa só o mínimo necessário.')}<div class="c"><div class="w"><table><tr><th>Dado</th><th>Paciente</th><th>Médico</th><th>Gestão</th></tr>${linhas.map(r=>`<tr><td><b>${r[0]}</b></td>${r.slice(1).map(x=>`<td><span class="bg ${x=='Não'?'s3':'s2'}">${x}</span></td>`).join('')}</tr>`).join('')}</table></div></div><div class="note">Dados de saúde são sensíveis. A proposta usa mínimo necessário, consentimento e acesso por perfil.</div>`;
+}
+
+/* ===== 9. MENU E DESENHO DA PÁGINA ===== */
+const MENU = {   // [nome da aba, ícone, função da tela]
+  pac:[['Agendar consulta','cal',telaAgendar],['Minhas consultas','file',telaMinhasConsultas],['Histórico','chk',telaHistorico],['Notificações','bell',telaNotificacoes],['Meus dados','user',telaMeusDados]],
+  med:[['Pendentes','cal',telaPendentes],['Em atendimento','pulse',telaEmAtendimento],['Exames e receitas','pill',telaReceitas],['Prontuários','file',telaProntuarios]],
+  ges:[['Visão geral','grid',telaVisaoGeral],['Agenda geral','cal',telaAgendaGeral],['Pacientes','users',telaPacientes],['Digitalização','chk',telaDigitalizacao],['Indicadores','chart',telaIndicadores],['Estratégia','target',telaEstrategia],['Acessos (LGPD)','shield',telaAcessos]]
+};
+const ROTULO = {pac:'Paciente',med:'Médico',ges:'Gestão da clínica'};
+
+function telaLogin(){   // ícone, e-mail, senha, lembrar login, esqueceu a senha, entrar e cadastro
+  const lado=`<div class="l"><div class="brand"><div class="lg">${svgIcone('heart')}</div><div><b>MedViva</b><small style="color:#cfe8fa">GESTÃO DIGITAL</small></div></div>
+  <div><h1>Consultas em casa, <em>gestão em um só lugar.</em></h1><p style="opacity:.85;max-width:460px">Para quem já é paciente da clínica e não consegue mais ir até ela. Pacientes, médicos e a clínica conectados, cada um vendo apenas o que precisa.</p></div><small style="color:#cfe8fa">${CLINICA.end} · Protótipo com dados fictícios · LGPD</small></div>`;
+  const icone=`<span class="rosto" style="width:72px;height:72px;margin:0 auto 14px">${svgIcone('user')}</span>`;
+  let direita='';
+  if(modoLogin=='entrar'){
+    direita=`${icone}<h2 style="text-align:center">Entrar</h2><p class="sub" style="text-align:center">Acesse sua conta MedViva.</p>
+    <label>E-mail</label><input id="lg_email" type="email" placeholder="seu@email.com" value="${emailLembrado}">
+    <label>Senha</label><input id="lg_senha" type="password" placeholder="Sua senha">
+    <div class="ap"><label class="chk"><input type="checkbox" id="lg_lembrar" ${emailLembrado?'checked':''}> Lembrar login</label><button class="lk" onclick="esqueceuSenha()">Esqueceu a senha?</button></div>
+    <button class="btn" style="width:100%;justify-content:center;margin-top:14px" onclick="fazerLogin()">Entrar</button>
+    <p style="text-align:center;margin-top:18px">Paciente da clínica e ainda sem conta? <button class="lk" onclick="trocarModo('cadastro')">Cadastre-se</button></p>
+    <div class="note">Contas de teste (senha 123): maria@teste.com (paciente), carlos@teste.com ou luiza@teste.com (médico), helena@teste.com (gestão).</div>`;
+  } else {
+    direita=`${icone}<h2 style="text-align:center">Cadastro de paciente</h2><p class="sub" style="text-align:center">Use o código que a clínica entregou a você.</p>
+    <label>Código do paciente</label><input id="lg_codigo" placeholder="Ex.: MV-002">
+    <label>E-mail</label><input id="lg_email" type="email" placeholder="seu@email.com">
+    <label>Senha</label><input id="lg_senha" type="password" placeholder="Crie uma senha">
+    <button class="btn" style="width:100%;justify-content:center;margin-top:6px" onclick="fazerCadastro()">Cadastrar</button>
+    <p style="text-align:center;margin-top:18px">Já tem conta? <button class="lk" onclick="trocarModo('entrar')">Entrar</button></p>
+    <div class="note">Só pacientes já cadastrados pela clínica podem criar conta. Para testar, use um código de MV-002 a MV-006.</div>`;
+  }
+  return `<div class="lo">${lado}<div class="r">${direita}</div></div>`;
+}
+function render(){
+  if(!perfil){$('#app').innerHTML=telaLogin();return}
+  const itens=MENU[perfil], nome=perfil=='med'?MEDICOS[MEDICO_LOGADO].nome:perfil=='pac'?PACIENTES[PACIENTE_LOGADO].nome:usuario.nome;
+  $('#app').innerHTML=`<div class="shell"><aside class="side"><div class="brand"><div class="lg">${svgIcone('heart')}</div><div><b>MedViva</b><small>GESTÃO DIGITAL</small></div></div>
+  ${itens.map((m,i)=>`<button class="nv ${i==aba?'on':''}" onclick="irParaAba(${i})">${svgIcone(m[1])}${m[0]}</button>`).join('')}</aside>
+  <div><div class="top"><div><h1>${itens[aba][0]}</h1><small>MedViva · ${CLINICA.nome}</small></div><div class="us"><div class="av">${iniciais(nome)}</div><div><b>${nome}</b><br><small>${ROTULO[perfil]}</small></div><button class="btn s" onclick="sair()">Sair</button></div></div>
+  <main>${itens[aba][2]()}</main></div></div>`;
+}
+render();
+</script></body></html>
